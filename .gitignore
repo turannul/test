@@ -1,0 +1,6 @@
+work/
+out/
+build-iso.log
+*.iso
+*.sfs
+build.log

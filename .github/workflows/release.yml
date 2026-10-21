@@ -1,0 +1,31 @@
+name: ISO release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ISO
+        run: |
+          mkdir -p out
+          sudo podman build -t kait2en-build .
+          sudo podman run --rm --privileged -v "$PWD:/build:z" kait2en-build mkarchiso -v -r -w /build/out/work -o /build/out /build/kait2en
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          iso=$(ls out/KaiT2en-Arch-*.iso)
+          tag="v$(date +%Y.%m.%d)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$iso" --clobber
+          else
+            gh release create "$tag" "$iso" --title "$tag" --generate-notes --latest
+          fi
