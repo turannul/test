@@ -127,8 +127,9 @@ xdg-utils
 xfsprogs
 xl2tpd
 zsh
+brcm-firmware-script
 kait2en-modules-meta
-kait2en-wireless-runtime-pm
+# kait2en-wireless-runtime-pm
 kait2en-thunderbolt-runtime-pm
 kait2en-i915-runtime-pm
 kait2en-gpu-runtime-pm
